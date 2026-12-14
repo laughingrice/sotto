@@ -8,10 +8,27 @@ import subprocess
 import sys
 import unittest
 from pathlib import Path
-from export_score import compile_score, write_bundle, tempo_word
+from export_score import compile_score, write_bundle, tempo_word, read_measures
 
 
 class ExportTests(unittest.TestCase):
+    def test_grouped_multimeasure_rests_keep_internal_bars(self):
+        bundle = self.export(r'''
+\score { \new Voice = "melody" { \time 4/4
+  R1*4 | c'1 | R1*2 | d'1 | R1*3 \time 3/4 R2.*2 | e'2.
+} \layout { } }
+''')
+        self.assertEqual([bar['start'] for bar in bundle['bars']], list(range(0, 44, 4)) + [44, 47, 50])
+        self.assertEqual([bar['label'] for bar in bundle['bars']], [str(n) for n in range(1, 15)])
+        self.assertEqual([bar['duration'] for bar in bundle['bars']], [4] * 11 + [3] * 3)
+        self.assertEqual(bundle['sequence'], list(range(14)))
+        self.assertEqual([note['measure'] for note in bundle['notes']], [4, 7, 13])
+
+    def test_skipped_bar_inference_requires_counter_duration_and_normal_timing(self):
+        for timing, label, end in [('0', '5', 16), ('1', '2', 16), ('1', '5', 15)]:
+            rows = f'0\t0\t4\t1\t4\t4\t{timing}\n{end}\t0\t4\t{label}\t4\t4\t1'
+            self.assertEqual(len(read_measures(rows)), 1)
+
     def export(self, music, title='Fixture', composer='', **options):
         with tempfile.TemporaryDirectory(prefix='sotto-navigation-') as temp:
             source = Path(temp) / 'fixture.ly'

@@ -23,6 +23,7 @@ DEFAULT_SOURCE = ROOT / 'scores' / 'julia-florida.ly'
 def read_measures(rows):
     """Use LilyPond's Timing context, never divide time by a fixed meter."""
     boundaries = {}
+    full_lengths = {}
     final = 0
     cadenza_start = None
     for line in rows.splitlines():
@@ -41,6 +42,28 @@ def read_measures(rows):
         # Cadenza timing remains in the current measure; its actual end is
         # provided by the final score moment instead of the nominal meter.
         boundaries.setdefault(start, dict(label=label, meter=[int(numerator), int(denominator)]))
+        if timing != '0' and position == 0 and length > 0:
+            full_lengths.setdefault(start, length)
+        elif timing == '0':
+            full_lengths.pop(start, None)
+    # Multi-measure rests can skip Timing callbacks at internal barlines.
+    # Restore them only when both the bar counter and elapsed duration agree;
+    # a long event alone must never split a pickup, cadenza, or irregular bar.
+    known = sorted(boundaries)
+    for start, end in zip(known, known[1:]):
+        left, right = boundaries[start], boundaries[end]
+        length = full_lengths.get(start)
+        if not length:
+            continue
+        try:
+            first, last = int(left['label']), int(right['label'])
+        except ValueError:
+            continue
+        count = last - first
+        if count > 1 and abs(end - start - count * length) < 1e-6:
+            for offset in range(1, count):
+                boundaries[start + offset * length] = dict(
+                    label=str(first + offset), meter=left['meter'][:])
     starts = sorted(start for start in boundaries if start < final - 1e-6)
     return [dict(index=i, start=start, duration=(starts[i + 1] if i + 1 < len(starts) else final) - start,
                  **boundaries[start]) for i, start in enumerate(starts)]
