@@ -14,12 +14,15 @@ The upstream library credits these original sources:
 
 - Nylon guitar: **quartertone**, “ClassicalGuitar MultiSampled,” Freesound pack 11573:
   https://freesound.org/people/quartertone/packs/11573/
-- Piano and violin: **VSCO / Versilian Studios Community Edition**:
+- Piano, violin and bowed upright bass: **VSCO / Versilian Studios Community Edition**:
   http://vis.versilstudios.net/vsco-community.html
 
 Electric bass recordings are credited upstream to **Karoryfer Samples**.
 
-Sotto selected 38 melodic recordings and renamed their containing directories. The MP3
+Cello recordings are credited upstream to **flcellogrl**, “Real Cello Notes,”
+Freesound pack 12408: https://freesound.org/people/flcellogrl/packs/12408/.
+
+Sotto selected 62 melodic recordings and renamed their containing directories. The MP3
 files are otherwise unchanged. During playback, Sotto adjusts gain, applies
 attack/release envelopes, and repitches the nearest recording when necessary.
 The selection, sizes, and SHA-256 hashes are listed in [manifest.json](manifest.json).
@@ -48,3 +51,25 @@ Source paths, output sizes and SHA-256 hashes are recorded in `manifest.json`.
 The deliberately small kit uses one velocity layer and one take per sound;
 it does not reproduce the full library's articulations or round robins.
 `ffmpeg` is required only when rebuilding the drum subset with the fetch script.
+
+## Viola section
+
+Sotto includes 13 sustained viola-section recordings from **VSCO 2 Community
+Edition**, recorded by **Sam Gossner and Simon Dalzell**, with sample cutting by
+**Elan Hickler / Soundemote**, released under **CC0 1.0 Universal**.
+
+- Project: https://github.com/sgossner/VSCO-2-CE
+- Revision: `440300901dfe9275fd84e0b7763af1f8443ae62e`
+- Homepage: https://vis.versilstudios.net/vsco-community.html
+- License: [VIOLA-LICENSE.txt](VIOLA-LICENSE.txt)
+- Root-note mapping: [VIOLA-MAPPING.sfz](VIOLA-MAPPING.sfz), upstream SFZ revision
+  `6dd651d55dde97fd4028699be9d4481f26917891`
+
+The original WAVs (one sustained vibrato velocity layer, one take per note) were
+converted to mono 44.1 kHz, 128 kbps MP3. This is a recorded section, not a solo
+viola. Original filenames use octave labels one below Tone's; the bundled files
+are named by their actual sounding pitch, verified against the upstream SFZ.
+Playback uses the same gain balancing and envelopes as the other strings.
+`ffmpeg` is needed to rebuild this subset; source paths and hashes are in the
+manifest. The upright bass bank uses bowed recordings; electric bass remains a
+separate sound. No additional instrument transposition is applied by the player.

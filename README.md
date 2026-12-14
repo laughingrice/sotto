@@ -131,7 +131,7 @@ Practice parts, hidden parts and playback mode are stored per song, included in 
 - Phrase loops and an accented metronome with beat/subdivision choice and independent click volume. It can click while the score is paused or follow playback.
 - Structured repeats, alternate endings and explicitly encoded D.S./D.C./coda playback order.
 - Guitar transposition to sounding pitch; percussion keeps its drum keys.
-- Instrument selection: recorded nylon guitar, piano, violin, electric bass and acoustic drums, plus synthesized marimba, organ and flute. The recordings are bundled with the app, balanced in level, and cached for offline use.
+- Instrument selection: recorded nylon guitar, piano, violin, upright bass (bowed), cello, viola section, electric bass and acoustic drums, plus synthesized marimba, organ and flute. The recordings are bundled with the app, balanced in level, and cached for offline use.
 - Save/open portable, losslessly gzip-compressed `.sotto` bundles. Legacy uncompressed `.sotto.json` files still open. Imported SVG is sanitized before rendering.
 - Meter changes use exported bar timing for playback, navigation, highlights, and metronome accents.
 - A persistent library of file/folder bookmarks, favorites, and a portable settings backup; the last opened song alone is cached for resuming. Granted folder handles are refreshed when Library opens, with separate Refresh and Reconnect actions.
@@ -376,7 +376,7 @@ These settings and the one-song resume copy are local to this browser and site a
 
 Open **Sound and metronome settings** (the sliders icon above the score) to select an instrument or configure the click.
 
-- Eight choices work offline: **recorded nylon guitar, piano, violin, electric bass and acoustic drums**, plus **synthesized marimba, organ and flute**. Each voice has a **Sound** selector. **Auto** recognizes instrument names/IDs and optional `instrument`/`midiInstrument` metadata; a bass part alongside drums is treated as bass guitar, while Julia Florida’s bass register keeps the default guitar sound. The global instrument is the fallback for unrecognized parts. Explicit per-part choices, mute/solo and volume are saved per song and included in portable backups. Switching waits for recordings to finish loading and keeps the previous sound available until then. The pitches stay unchanged; notes outside a recording bank’s range use pitch-shifted samples.
+- Eleven choices work offline: **recorded nylon guitar, piano, violin, upright bass (bowed), cello, viola section, electric bass and acoustic drums**, plus **synthesized marimba, organ and flute**. Each voice has a **Sound** selector. **Auto** recognizes instrument names/IDs and optional `instrument`/`midiInstrument` metadata; a bass part alongside drums is treated as bass guitar, orchestral Bass/Double Bass uses the bowed upright bass bank, and Julia Florida’s bass register keeps the default guitar sound. Source instrument metadata wins over voice labels; manual choices win over Auto. The global instrument is the fallback for unrecognized parts. Explicit per-part choices, mute/solo and volume are saved per song and included in portable backups. Switching waits for recordings to finish loading and keeps the previous sound available until then. The pitches stay unchanged; notes outside a recording bank’s range use pitch-shifted samples.
 - Toggle the **Metronome** button, or use **M**. It cycles **Off → Playback → Continuous**. Playback clicks only with the score; Continuous also clicks while paused. Clicks share the notes’ audio clock. The same mode button remains visible with controls hidden. Enable the separate **One-bar count-in** option to count before each Play, even with continuous clicks off.
 - The first click of each bar is stronger/higher. **Beat** gives two dotted-quarter clicks per bar in 6/8; **Subdivision** gives six eighth-note clicks. In 4/4, these give four/eight clicks respectively.
 - **Click volume** is independent of voice volumes and muting. A visible pulse follows the click.
@@ -439,6 +439,10 @@ node scripts/sound-test.mjs
 node scripts/timing-test.mjs --instrument bass-electric --check-visual
 # Optionally use a local 4/4, quarter-pulse piece with attacks on the opening beats:
 node scripts/timing-test.mjs --instrument bass-electric --score path/to/piece.sotto.json --check-visual
+# Recorded string ensembles, automatic selection and offline playback:
+node scripts/string-instruments-test.mjs
+# Or check a local ensemble bundle:
+node scripts/string-instruments-test.mjs --score path/to/ensemble.sotto
 # Bass/drum identification, per-part recordings, muting, backups and offline playback:
 node scripts/part-instruments-test.mjs --score path/to/bass-and-drums.sotto.json
 # File/folder bookmarks, fresh reads, favorites, backup/import, and fallback:
@@ -485,14 +489,14 @@ Current limits: fixed tempo and pulse unit for imported scores; grace notes use 
 
 ## Recording credits and maintenance
 
-The melodic banks contain 38 original MP3 recordings from [tonejs-instruments](https://github.com/nbrosowsky/tonejs-instruments), assembled/edited by Nicholaus P. Brosowsky and distributed under **CC BY 3.0**. Upstream credits quartertone/Freesound for nylon guitar, Karoryfer for electric bass, and VSCO/Versilian Studios for piano and violin. Another 11 acoustic drum hits come from [Virtuosity Drums](https://versilian-studios.com/virtuosity-drums/) under **CC0 1.0**; these FLAC recordings were converted to mono MP3. The 49 bundled files total about 10.4 MB. Full attribution, source revision, original notices, and file hashes are under [public/samples](public/samples/ATTRIBUTION.md); credits are also linked from the sound settings. The app serves these files from its own deployment, with no third-party sample requests during playback.
+The melodic banks contain 62 original MP3 recordings from [tonejs-instruments](https://github.com/nbrosowsky/tonejs-instruments), assembled/edited by Nicholaus P. Brosowsky and distributed under **CC BY 3.0**. Upstream credits quartertone/Freesound for nylon guitar, Karoryfer for electric bass, and VSCO/Versilian Studios for piano, violin and upright bass, and flcellogrl/Freesound for cello. Thirteen viola-section recordings from VSCO 2 Community Edition use **CC0 1.0**, converted from WAV to mono MP3. Another 11 acoustic drum hits come from [Virtuosity Drums](https://versilian-studios.com/virtuosity-drums/) under **CC0 1.0**; these FLAC recordings were converted to mono MP3. The 86 bundled files total about 16.6 MB. Full attribution, source revision, original notices, and file hashes are under [public/samples](public/samples/ATTRIBUTION.md); credits are also linked from the sound settings. The app serves these files from its own deployment, with no third-party sample requests during playback.
 
-Refresh the pinned sample subsets only when needed (`ffmpeg` is required to rebuild the converted drum files):
+Refresh the pinned sample subsets only when needed (`ffmpeg` is required to rebuild the converted drum and viola files):
 
 ```sh
 python3 scripts/fetch-samples.py
 ```
 
-A normal checkout/build already includes them. The service worker precaches all five banks so an instrument first selected offline can still load. Runtime gain matching balances the sampled instruments; attack/release envelopes and pitch interpolation are applied during playback.
+A normal checkout/build already includes them. The service worker precaches all eight banks so an instrument first selected offline can still load. Runtime gain matching balances the sampled instruments; attack/release envelopes and pitch interpolation are applied during playback.
 
 The `v0.5` reference release records score-aligned microphone feedback, faded previous attempts, persistent single-note pitch marks, adaptive trace scaling, and explicit library reconnection errors. It precedes the notation/tablature switching prototype.

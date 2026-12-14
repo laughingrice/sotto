@@ -51,13 +51,13 @@
       "composer": "Johann Sebastian Bach",
       "instruments": "Violins & strings",
       "file": "double-concerto.sotto",
-      "bytes": 250438,
+      "bytes": 250453,
       "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=3",
       "license": "Public Domain",
       "licenseUrl": "https://www.mutopiaproject.org/legal.html",
       "credit": "David Chan",
       "sourceFile": "double-concerto-source.zip",
-      "description": "First movement · six independent string parts; viola and continuo use violin timbre. LilyPond syntax updated; named practice voices, sounding pitches and playback order prepared for Sotto."
+      "description": "First movement · six independent string parts with recorded violin, viola and cello. LilyPond syntax updated; named practice voices, sounding pitches and playback order prepared for Sotto."
     },
     {
       "id": "entertainer",

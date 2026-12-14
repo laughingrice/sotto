@@ -2,6 +2,13 @@
   "source": "https://github.com/nbrosowsky/tonejs-instruments",
   "revision": "622c2f1c32c8cfce4158ddc3eb26e518ddef37e5",
   "license": "CC-BY-3.0",
+  "violaSource": {
+    "url": "https://github.com/sgossner/VSCO-2-CE",
+    "revision": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+    "mappingRevision": "6dd651d55dde97fd4028699be9d4481f26917891",
+    "license": "CC0-1.0",
+    "conversion": "Mono 44.1 kHz 128 kbps MP3; original sample root pitches retained"
+  },
   "drumSource": {
     "url": "https://github.com/sfzinstruments/virtuosity_drums",
     "revision": "9f04cf9a734527edfbb0a4eee1f674e45bbf71bc",
@@ -54,6 +61,49 @@
       "A5": "violin/A5.mp3",
       "C6": "violin/C6.mp3",
       "E6": "violin/E6.mp3"
+    },
+    "contrabass": {
+      "F#1": "contrabass/Fs1.mp3",
+      "A#1": "contrabass/As1.mp3",
+      "C2": "contrabass/C2.mp3",
+      "D2": "contrabass/D2.mp3",
+      "E2": "contrabass/E2.mp3",
+      "F#2": "contrabass/Fs2.mp3",
+      "G#2": "contrabass/Gs2.mp3",
+      "A2": "contrabass/A2.mp3",
+      "C#3": "contrabass/Cs3.mp3",
+      "E3": "contrabass/E3.mp3",
+      "G#3": "contrabass/Gs3.mp3",
+      "B3": "contrabass/B3.mp3"
+    },
+    "cello": {
+      "C2": "cello/C2.mp3",
+      "F2": "cello/F2.mp3",
+      "G2": "cello/G2.mp3",
+      "B2": "cello/B2.mp3",
+      "D3": "cello/D3.mp3",
+      "F3": "cello/F3.mp3",
+      "A3": "cello/A3.mp3",
+      "C4": "cello/C4.mp3",
+      "E4": "cello/E4.mp3",
+      "G4": "cello/G4.mp3",
+      "B4": "cello/B4.mp3",
+      "C5": "cello/C5.mp3"
+    },
+    "viola": {
+      "C3": "viola/C3.mp3",
+      "D3": "viola/D3.mp3",
+      "E3": "viola/E3.mp3",
+      "G3": "viola/G3.mp3",
+      "B3": "viola/B3.mp3",
+      "D4": "viola/D4.mp3",
+      "F4": "viola/F4.mp3",
+      "A4": "viola/A4.mp3",
+      "C5": "viola/C5.mp3",
+      "E5": "viola/E5.mp3",
+      "G5": "viola/G5.mp3",
+      "B5": "viola/B5.mp3",
+      "D6": "viola/D6.mp3"
     },
     "drums": {
       "kick": "drums/kick.mp3",
@@ -114,6 +164,126 @@
       "path": "bass-electric/G2.mp3",
       "bytes": 316162,
       "sha256": "b5990f64a7094c946b0e88a47280649bab1ea0bff8f1ae1c420a97c1c2996cd2"
+    },
+    {
+      "path": "cello/A3.mp3",
+      "bytes": 73274,
+      "sha256": "9738de0733f9e321b2cd0212d4ef6f00da8b3c2a6d7cb787f51a65515fd8fd8f"
+    },
+    {
+      "path": "cello/B2.mp3",
+      "bytes": 83916,
+      "sha256": "5b8bf3dad2d856efde566a04470587b83bd66e8eb8025556b135f58f21767cd7"
+    },
+    {
+      "path": "cello/B4.mp3",
+      "bytes": 63884,
+      "sha256": "f6f83735e5b108b78f79b438c8cfd0af8146fd435925c9e4aa2138f354d6e59e"
+    },
+    {
+      "path": "cello/C2.mp3",
+      "bytes": 93306,
+      "sha256": "800cd97bcffd99fc80680d39b73d5143f7ea3188b79244bc3f1bad4845d28fb4"
+    },
+    {
+      "path": "cello/C4.mp3",
+      "bytes": 80160,
+      "sha256": "e652c5eafaec4fb339da2595daf5554005f39357fac3f6c093b0d0f594b1012b"
+    },
+    {
+      "path": "cello/C5.mp3",
+      "bytes": 81412,
+      "sha256": "d2f71abde898fc86c86a252fc1a6d7316bc4dd57bb2200eacdbc41cfca38c08e"
+    },
+    {
+      "path": "cello/D3.mp3",
+      "bytes": 81412,
+      "sha256": "0e43147624360217944e71cc5148f30ffa4b63b510dab280eab705a63d53b36b"
+    },
+    {
+      "path": "cello/E4.mp3",
+      "bytes": 67640,
+      "sha256": "9850fba3cff43ccb3630184fbaa5c4a8d90c8b559c0e42d5ad9301a21e25c81d"
+    },
+    {
+      "path": "cello/F2.mp3",
+      "bytes": 95184,
+      "sha256": "8401dbde0540cad1e232251f82a400980a9962cac297549cd12aaaad2a8adcd9"
+    },
+    {
+      "path": "cello/F3.mp3",
+      "bytes": 71396,
+      "sha256": "0341e83cf9c9bf36d31cf7f6640eeba541c2d1ad0ed6565b39d91ba7720d25a4"
+    },
+    {
+      "path": "cello/G2.mp3",
+      "bytes": 93306,
+      "sha256": "4fc66a5348ab915c313d5607cbeecdf74a9196a35797db19387702e865ea6290"
+    },
+    {
+      "path": "cello/G4.mp3",
+      "bytes": 62006,
+      "sha256": "9508f47315235b62bcf53498f2ec61555cdc121325b07e880b1484851f92e763"
+    },
+    {
+      "path": "contrabass/A2.mp3",
+      "bytes": 291122,
+      "sha256": "fa6497b23b2de54fe3da42a9f562d011fd4cbca9950e2e0f388333c98cfdf5b0"
+    },
+    {
+      "path": "contrabass/As1.mp3",
+      "bytes": 183450,
+      "sha256": "2c127fcb089171643987a3c894224450f8c4e53e4602a3b1f93b87e8c1c846f3"
+    },
+    {
+      "path": "contrabass/B3.mp3",
+      "bytes": 170930,
+      "sha256": "7487224e1df0d5bc136b47e3316ba03252bae78fa7d4514554386d06e075139c"
+    },
+    {
+      "path": "contrabass/C2.mp3",
+      "bytes": 251058,
+      "sha256": "29909070468832bd40184a3add476c73df42412e03b5e31d33828f7a2ab40fd4"
+    },
+    {
+      "path": "contrabass/Cs3.mp3",
+      "bytes": 184702,
+      "sha256": "09977ba5b668236a2d5817ae5d5ee9d824a15d8c67b8c6bbbc8a637c5ad39993"
+    },
+    {
+      "path": "contrabass/D2.mp3",
+      "bytes": 416948,
+      "sha256": "97da6ece5288497b06cc6c43bb83434662714f30bbe17e976f2ed4bf99b23e50"
+    },
+    {
+      "path": "contrabass/E2.mp3",
+      "bytes": 331812,
+      "sha256": "c476fb11b33bbf5f04db2ce7489aab9ff34790b3c4897bbad56e4cdb66d9fb4c"
+    },
+    {
+      "path": "contrabass/E3.mp3",
+      "bytes": 209742,
+      "sha256": "6784609dd58ce6808cd4a42215e4f39b663267f0c888ccb47cdf2ecbba3d0418"
+    },
+    {
+      "path": "contrabass/Fs1.mp3",
+      "bytes": 218506,
+      "sha256": "a48f4b515fb1b2ed116942b376ab603140f9606fce6f9293ed86620af5639af9"
+    },
+    {
+      "path": "contrabass/Fs2.mp3",
+      "bytes": 158410,
+      "sha256": "92e6283bee964da8b2783c37233b2ed37a1559df1276c310b69ec3d71c6441cd"
+    },
+    {
+      "path": "contrabass/Gs2.mp3",
+      "bytes": 172182,
+      "sha256": "826a77734baa60275322c89576f776fedd6d7fdd1121b356cbfd249f37dcbbda"
+    },
+    {
+      "path": "contrabass/Gs3.mp3",
+      "bytes": 185328,
+      "sha256": "74d47abe60df69c2132e340ab883cf0888edac275ebb61ebad279891c81f7c5e"
     },
     {
       "path": "drums/crash.mp3",
@@ -270,6 +440,97 @@
       "path": "piano/Fs5.mp3",
       "bytes": 169052,
       "sha256": "2ed25faa160029fcd28071ffa98f9504588511b2cb2179f74d7da00284f1bc33"
+    },
+    {
+      "path": "viola/A4.mp3",
+      "bytes": 173914,
+      "sha256": "7748c56411dc09f6cc415b929aed1756a17436eebbfad2a28640bcf2814f0042",
+      "source": "Strings/Viola Section/susvib/ViolaEns_susvib_A3_v2_1.wav",
+      "rootMidi": 69
+    },
+    {
+      "path": "viola/B3.mp3",
+      "bytes": 198573,
+      "sha256": "9bec650be54272c627eb6d05a8905ae242f211291aad65aaeb96592b37d641a9",
+      "source": "Strings/Viola Section/susvib/ViolaEns_susvib_B2_v2_1.wav",
+      "rootMidi": 59
+    },
+    {
+      "path": "viola/B5.mp3",
+      "bytes": 176003,
+      "sha256": "a29a7f1a3db5494b7e889a9031f82399fd7914454fed869ac132c7fe3101d375",
+      "source": "Strings/Viola Section/susvib/ViolaEns_susvib_B4_v2_1.wav",
+      "rootMidi": 83
+    },
+    {
+      "path": "viola/C3.mp3",
+      "bytes": 201917,
+      "sha256": "41356ae5b29cadbec86be9e1625c3a793396fcec9c3ddfd4c390f5f945f64952",
+      "source": "Strings/Viola Section/susvib/ViolaEns_susvib_C2_v2_1.wav",
+      "rootMidi": 48
+    },
+    {
+      "path": "viola/C5.mp3",
+      "bytes": 179765,
+      "sha256": "a1a846420bd86fc5042d6fd8191b99b0c39cc1fb46c6962c90f7900664b85b9f",
+      "source": "Strings/Viola Section/susvib/ViolaEns_susvib_C4_v2_1.wav",
+      "rootMidi": 72
+    },
+    {
+      "path": "viola/D3.mp3",
+      "bytes": 185616,
+      "sha256": "7426f110dce0878ac14b178e01f13d9b80dfe16d19a83582850a8e4263f2871f",
+      "source": "Strings/Viola Section/susvib/ViolaEns_susvib_D2_v2_1.wav",
+      "rootMidi": 50
+    },
+    {
+      "path": "viola/D4.mp3",
+      "bytes": 218635,
+      "sha256": "274fb9280c20fdcc9d2eca241d0059bf9b028155e2992414452a3698cfd671f1",
+      "source": "Strings/Viola Section/susvib/ViolaEns_susvib_D3_v2_1.wav",
+      "rootMidi": 62
+    },
+    {
+      "path": "viola/D6.mp3",
+      "bytes": 160539,
+      "sha256": "ea144971d714e1cb76cd4bf989eb5ac0b32de92bf8a21704c78b3d1ff7272f14",
+      "source": "Strings/Viola Section/susvib/ViolaEns_susvib_D5_v2_1.wav",
+      "rootMidi": 86
+    },
+    {
+      "path": "viola/E3.mp3",
+      "bytes": 184363,
+      "sha256": "9a7ce7a6859be0e7d2c08a66e7499029bf5c2d260d3c37b0d84f5660f8a6c33a",
+      "source": "Strings/Viola Section/susvib/ViolaEns_susvib_E2_v2_1.wav",
+      "rootMidi": 52
+    },
+    {
+      "path": "viola/E5.mp3",
+      "bytes": 155941,
+      "sha256": "6b942cc1bf5d408476f066071288b5a2707cd5d91d9c692c69807aabd7fa311a",
+      "source": "Strings/Viola Section/susvib/ViolaEns_susvib_E4_v2_1.wav",
+      "rootMidi": 76
+    },
+    {
+      "path": "viola/F4.mp3",
+      "bytes": 211112,
+      "sha256": "c80666f5ce27bdaafce93ba0066df230dd8ef05eb9d2c0bf1bf6b0a44eceff2e",
+      "source": "Strings/Viola Section/susvib/ViolaEns_susvib_F3_v2_1.wav",
+      "rootMidi": 65
+    },
+    {
+      "path": "viola/G3.mp3",
+      "bytes": 221143,
+      "sha256": "b019672c1f0908f58cafeaeda8fccd6968122ac710a31c6dc19b20867872fd92",
+      "source": "Strings/Viola Section/susvib/ViolaEns_susvib_G2_v2_1.wav",
+      "rootMidi": 55
+    },
+    {
+      "path": "viola/G5.mp3",
+      "bytes": 188960,
+      "sha256": "bf43fb95f470cbd37b411bc7b4d249dabf53b018cf2efb321cbefb0f5254421d",
+      "source": "Strings/Viola Section/susvib/ViolaEns_susvib_G4_v2_1.wav",
+      "rootMidi": 79
     },
     {
       "path": "violin/A3.mp3",

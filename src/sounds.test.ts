@@ -37,13 +37,41 @@ describe('metronome pulse and accents', () => {
     expect(metronomePattern(measures, 1, 'subdivision').filter(click => click.accent === 'subdivision')).toHaveLength(12);
   });
 });
-describe('synthesized timbres', () => {
-  it('offers six validated choices, including recorded violin and rejects arbitrary preferences', () => {
-    expect(INSTRUMENTS).toHaveLength(8);
+describe('available timbres', () => {
+  it('offers recorded strings and rejects arbitrary preferences', () => {
+    expect(INSTRUMENTS).toHaveLength(11);
     for (const instrument of INSTRUMENTS) expect(isInstrument(instrument.id)).toBe(true);
     expect(isInstrument('unknown-font')).toBe(false);
     expect(isInstrument(null)).toBe(false);
   });
+});
+
+it('automatically assigns all New Guardians parts and the violin duets', () => {
+  const voices = [
+    { id: 'violinOneVoice', name: 'Violin One' }, { id: 'violaVoice', name: 'Viola' },
+    { id: 'celloVoice', name: 'Cello' }, { id: 'doubleBassVoice', name: 'Double Bass' },
+    { id: 'violinTwoVoice', name: 'Violin Two' },
+  ];
+  const context = { title: 'New Guardians -- Complete ensemble', voices };
+  expect(voices.map(voice => voiceInstrument(voice, 'guitar', {}, context)))
+    .toEqual(['violin', 'viola', 'cello', 'contrabass', 'violin']);
+  expect(inferInstrument({ id: 'violinIvoice', name: 'Violin I' })).toBe('violin');
+  expect(inferInstrument({ id: 'violinIIvoice', name: 'Violin II' })).toBe('violin');
+  expect(inferInstrument({ id: 'bassVoice', name: 'Bass' }, context)).toBe('contrabass');
+  for (const name of ['Contrabass', 'Double bass', 'Upright bass', 'Acoustic Bass']) {
+    expect(inferInstrument({ id: 'track1', name })).toBe('contrabass');
+  }
+  expect(inferInstrument({ id: 'track1', name: 'Vc.' })).toBe('cello');
+  expect(inferInstrument({ id: 'track2', name: 'Vla.' })).toBe('viola');
+});
+
+it('honors source instruments and manual choices without confusing bass registers', () => {
+  expect(inferInstrument({ id: 'bass', name: 'Bass', instrument: 'acoustic guitar (nylon)' })).toBe('guitar');
+  expect(inferInstrument({ id: 'bass', name: 'Bass', midiInstrument: 'contrabass' })).toBe('contrabass');
+  expect(inferInstrument({ id: 'bass', name: 'Bass', instrument: 'unknown', midiInstrument: 'cello' })).toBe('cello');
+  expect(inferInstrument({ id: 'bassClarinet', name: 'Bass clarinet' })).toBeUndefined();
+  expect(inferInstrument({ id: 'bassoon', name: 'Bassoon' })).toBeUndefined();
+  expect(voiceInstrument({ id: 'celloVoice', name: 'Cello' }, 'guitar', { celloVoice: 'piano' })).toBe('piano');
 });
 
 it('counts a full bar in the starting meter, including meter changes and pickups', () => {

@@ -100,7 +100,8 @@ export class Player {
         let sound: Sound;
         if (id === 'drums') sound = new RecordedDrumKit(banks.get('drums')!, this.master);
         else if (isRecordedInstrument(id)) sound = new Tone.Sampler({ urls: banks.get(id)!,
-          attack: id === 'violin' ? .025 : .002, release: id === 'violin' ? .18 : .16, curve: 'exponential' }).connect(this.master);
+          attack: ['violin', 'viola', 'cello', 'contrabass'].includes(id) ? .025 : .002,
+          release: ['violin', 'viola', 'cello', 'contrabass'].includes(id) ? .18 : .16, curve: 'exponential' }).connect(this.master);
         else {
           const profiles = {
             marimba: { partials: [1, 0, .12, .55, 0, 0, 0, 0, .08], attack: .001, decay: .45, sustain: 0, release: .12 },
@@ -220,7 +221,7 @@ export class Player {
   }
   private applyVolume(voice: string) {
     const instrument = this.instruments.get(voice);
-    const level = { guitar: -8, piano: -8, violin: -10, 'bass-electric': -8, drums: -6, marimba: -14, organ: -18, flute: -15 }[this.loadedInstruments.get(voice) ?? this.instrumentId];
+    const level = { guitar: -8, piano: -8, violin: -10, contrabass: -10, cello: -10, viola: -10, 'bass-electric': -8, drums: -6, marimba: -14, organ: -18, flute: -15 }[this.loadedInstruments.get(voice) ?? this.instrumentId];
     if (instrument) instrument.volume.value = this.muted.has(voice) ? -Infinity : level + 20 * Math.log10(Math.max(.001, this.volumes.get(voice) ?? 1));
   }
   mute(voice: string, muted: boolean) {

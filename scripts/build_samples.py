@@ -228,14 +228,13 @@ def main(identities=None):
             instrument = 'piano' if instruments == 'Piano' else 'violin' if 'Violin' in instruments else 'guitar'
             for voice in bundle['voices']:
                 voice['instrument'] = instrument
-                # Sotto currently lacks viola/cello samples: use its sustained
-                # string timbre without changing the exported pitch register.
-                if identity == 'double-concerto': voice['instrument'] = 'violin'
+                if identity == 'double-concerto':
+                    voice['instrument'] = {'Viola': 'viola', 'Continuo': 'cello'}.get(voice['id'], 'violin')
             license_name, license_url, copyright_notice = LICENSES.get(identity, ('Public Domain', 'https://www.mutopiaproject.org/legal.html', 'Public-domain edition'))
             changes = 'LilyPond syntax updated; named practice voices, sounding pitches and playback order prepared for Sotto.'
             bundle['subtitle'] = instruments + ' · Mutopia · ' + license_name
             if identity == 'double-concerto':
-                bundle['description'] = 'First movement · six independent string parts; viola and continuo use violin timbre.'
+                bundle['description'] = 'First movement · six independent string parts with recorded violin, viola and cello.'
             elif identity == 'lagrima':
                 bundle['description'] = 'Guitar duo · synchronized section repeats and D.S. al Fine playback.'
             elif identity == 'claro-de-luna': bundle['description'] = 'Beethoven’s Moonlight Sonata, first movement · Tárrega’s solo-guitar arrangement · drop D tuning.'

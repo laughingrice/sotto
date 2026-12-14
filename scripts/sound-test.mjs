@@ -66,7 +66,7 @@ try {
   await page.getByRole('combobox', { name: 'Playback instrument', exact: true }).selectOption('piano');
   await page.getByRole('combobox', { name: 'Playback instrument', exact: true }).waitFor({ state: 'visible' });
   await page.waitForFunction(() => !document.querySelector('[aria-label="Playback instrument"]').disabled);
-  assert.equal(await page.getByRole('combobox', { name: 'Playback instrument', exact: true }).locator('option').count(), 8);
+  assert.equal(await page.getByRole('combobox', { name: 'Playback instrument', exact: true }).locator('option').count(), 11);
   await page.screenshot({ path: 'test-results/sound-settings.png' });
   await page.getByRole('button', { name: 'Metronome mode', exact: true }).click();
   await page.getByRole('button', { name: 'Close sound settings', exact: true }).click();

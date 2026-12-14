@@ -2,6 +2,9 @@ export const INSTRUMENTS = [
   { id: 'guitar', name: 'Nylon guitar · recorded' },
   { id: 'piano', name: 'Piano · recorded' },
   { id: 'violin', name: 'Violin · recorded' },
+  { id: 'contrabass', name: 'Upright bass · recorded (bowed)' },
+  { id: 'cello', name: 'Cello · recorded' },
+  { id: 'viola', name: 'Viola · recorded (section)' },
   { id: 'bass-electric', name: 'Electric bass · recorded' },
   { id: 'drums', name: 'Acoustic drums · recorded' },
   { id: 'marimba', name: 'Marimba' },
@@ -45,17 +48,35 @@ export function countInPattern(measure: { start: number; end: number; meter?: [n
 
 type NamedVoice = { id: string; name: string; percussion?: boolean; instrument?: string; midiInstrument?: string };
 export function inferInstrument(voice: NamedVoice, context?: { title?: string; subtitle?: string; voices: NamedVoice[] }): InstrumentId | undefined {
-  const explicit = voice.instrument ?? voice.midiInstrument;
-  if (isInstrument(explicit)) return explicit;
-  const name = `${explicit ?? ''} ${voice.id} ${voice.name}`.toLowerCase().replace(/[_-]/g, ' ');
-  if (voice.percussion || /\b(drums?|drumset|drumkit|percussion|hihat|hi hat|snare|kick)\b/.test(name)) return 'drums';
-  if (/\bviolin/.test(name)) return 'violin';
-  if (/\b(bass guitar|electric bass|slap bass|finger(?:ed)? bass)\b/.test(name)) return 'bass-electric';
-  const bassContext = context?.voices.some(item => item.percussion || /drum|percussion/i.test(`${item.id} ${item.name}`)) || /bass/i.test(`${context?.title ?? ''} ${context?.subtitle ?? ''}`);
-  if (bassContext && /\bbass\b/.test(name) && !/clarinet|bassoon/.test(name)) return 'bass-electric';
-  if (/\b(piano|keyboard)\b/.test(name)) return 'piano';
-  if (/\bguitar\b/.test(name)) return 'guitar';
-  for (const item of ['marimba', 'organ', 'flute'] as const) if (name.includes(item)) return item;
+  const normalize = (name: string) => name.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase().replace(/[_-]/g, ' ');
+  const identify = (value: string): InstrumentId | undefined => {
+    if (isInstrument(value)) return value;
+    const name = normalize(value);
+    if (/\b(drums?|drumset|drumkit|percussion|hihat|hi hat|snare|kick)\b/.test(name)) return 'drums';
+    if (/\b(contrabass|double\s*bass|upright\s*bass|acoustic\s*bass)\b/.test(name)) return 'contrabass';
+    if (/\b(violoncello|cello|vc)\b/.test(name)) return 'cello';
+    if (/\b(viola|vla)\b/.test(name)) return 'viola';
+    if (/\b(violin|violino|vln)/.test(name)) return 'violin';
+    if (/\b(bass guitar|electric bass|slap bass|finger(?:ed)? bass)\b/.test(name)) return 'bass-electric';
+    if (/\b(piano|keyboard)\b/.test(name)) return 'piano';
+    if (/\bguitar\b/.test(name)) return 'guitar';
+    for (const item of ['marimba', 'organ', 'flute'] as const) if (name.includes(item)) return item;
+    return undefined;
+  };
+  if (voice.percussion) return 'drums';
+  // Source instrument metadata takes precedence over register/voice labels.
+  for (const explicit of [voice.instrument, voice.midiInstrument]) {
+    const identified = explicit && identify(explicit);
+    if (identified) return identified;
+  }
+  const name = normalize(`${voice.id} ${voice.name}`);
+  const identified = identify(`${voice.id} ${voice.name}`);
+  if (identified) return identified;
+  if (/\bbass\b/.test(name) && !/clarinet|bassoon/.test(name)) {
+    const others = context?.voices.filter(item => item.id !== voice.id) ?? [];
+    if (others.some(item => ['violin', 'viola', 'cello', 'contrabass'].includes(identify(`${item.instrument ?? ''} ${item.midiInstrument ?? ''} ${item.id} ${item.name}`) ?? ''))) return 'contrabass';
+    if (others.some(item => item.percussion || identify(`${item.id} ${item.name}`) === 'drums') || /bass/i.test(`${context?.title ?? ''} ${context?.subtitle ?? ''}`)) return 'bass-electric';
+  }
   return undefined;
 }
 export function voiceInstrument(voice: NamedVoice, fallback: InstrumentId, overrides: Record<string, InstrumentId>, context?: { title?: string; subtitle?: string; voices: NamedVoice[] }): InstrumentId {
