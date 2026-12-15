@@ -66,7 +66,7 @@ try {
   await page.getByRole('combobox', { name: 'Playback instrument', exact: true }).selectOption('piano');
   await page.getByRole('combobox', { name: 'Playback instrument', exact: true }).waitFor({ state: 'visible' });
   await page.waitForFunction(() => !document.querySelector('[aria-label="Playback instrument"]').disabled);
-  assert.equal(await page.getByRole('combobox', { name: 'Playback instrument', exact: true }).locator('option').count(), 11);
+  assert.equal(await page.getByRole('combobox', { name: 'Playback instrument', exact: true }).locator('option').count(), 14);
   await page.screenshot({ path: 'test-results/sound-settings.png' });
   await page.getByRole('button', { name: 'Metronome mode', exact: true }).click();
   await page.getByRole('button', { name: 'Close sound settings', exact: true }).click();
@@ -77,7 +77,7 @@ try {
   await page.getByRole('button', { name: 'Play score', exact: true }).click();
   await page.waitForTimeout(300);
   assert.ok((await page.evaluate(() => window.instrumentEvents)).length > 0, 'Recorded piano schedules decoded audio recordings');
-  for (const instrument of ['violin', 'organ', 'flute', 'marimba', 'guitar']) {
+  for (const instrument of ['guitar-acoustic', 'guitar-electric', 'violin', 'organ', 'flute', 'marimba', 'guitar']) {
     await page.getByRole('button', { name: 'Sound and metronome settings', exact: true }).click();
     await page.getByRole('combobox', { name: 'Playback instrument', exact: true }).selectOption(instrument);
     await page.waitForFunction(() => !document.querySelector('[aria-label="Playback instrument"]').disabled);

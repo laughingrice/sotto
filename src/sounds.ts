@@ -1,15 +1,18 @@
 export const INSTRUMENTS = [
-  { id: 'guitar', name: 'Nylon guitar · recorded' },
-  { id: 'piano', name: 'Piano · recorded' },
-  { id: 'violin', name: 'Violin · recorded' },
-  { id: 'contrabass', name: 'Upright bass · recorded (bowed)' },
+  { id: 'bass-electric', name: 'Bass · electric · recorded' },
+  { id: 'contrabass', name: 'Bass · upright (bowed) · recorded' },
   { id: 'cello', name: 'Cello · recorded' },
-  { id: 'viola', name: 'Viola · recorded (section)' },
-  { id: 'bass-electric', name: 'Electric bass · recorded' },
-  { id: 'drums', name: 'Acoustic drums · recorded' },
+  { id: 'drums', name: 'Drums · acoustic · recorded' },
+  { id: 'flute', name: 'Flute' },
+  { id: 'guitar-acoustic', name: 'Guitar · acoustic (steel strings) · recorded' },
+  { id: 'guitar-electric', name: 'Guitar · electric (clean) · recorded' },
+  { id: 'guitar-electric-warm', name: 'Guitar · electric (warm crunch) · recorded' },
+  { id: 'guitar', name: 'Guitar · nylon · recorded' },
   { id: 'marimba', name: 'Marimba' },
   { id: 'organ', name: 'Organ' },
-  { id: 'flute', name: 'Flute' },
+  { id: 'piano', name: 'Piano · recorded' },
+  { id: 'viola', name: 'Viola · section · recorded' },
+  { id: 'violin', name: 'Violin · recorded' },
 ] as const;
 export type InstrumentId = typeof INSTRUMENTS[number]['id'];
 export type ClickMode = 'beat' | 'subdivision';
@@ -59,7 +62,12 @@ export function inferInstrument(voice: NamedVoice, context?: { title?: string; s
     if (/\b(violin|violino|vln)/.test(name)) return 'violin';
     if (/\b(bass guitar|electric bass|slap bass|finger(?:ed)? bass)\b/.test(name)) return 'bass-electric';
     if (/\b(piano|keyboard)\b/.test(name)) return 'piano';
-    if (/\bguitar\b/.test(name)) return 'guitar';
+    if (/\bguitar\b/.test(name)) {
+      if (/\b(nylon|classical)\b/.test(name)) return 'guitar';
+      if (/\b(electric|overdriven|distortion|distorted|crunch)\b/.test(name)) return /\b(clean|jazz)\b/.test(name) ? 'guitar-electric' : 'guitar-electric-warm';
+      if (/\b(acoustic|steel|metal strings?)\b/.test(name)) return 'guitar-acoustic';
+      return 'guitar';
+    }
     for (const item of ['marimba', 'organ', 'flute'] as const) if (name.includes(item)) return item;
     return undefined;
   };

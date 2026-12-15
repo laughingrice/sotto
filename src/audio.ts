@@ -2,11 +2,12 @@ import * as Tone from 'tone';
 import { RecordingLibrary, isRecordedInstrument } from './recordings';
 import { measureAt, playbackMidi, type Performance, type Score } from './score';
 import { RecordedDrumKit } from './drum-kit';
+import { WarmElectricGuitar } from './warm-guitar';
 import { clickAccent, clickStep, countInPattern, metronomePattern, type ClickMode, type InstrumentId } from './sounds';
 import { audibleContextTime, audioOutputDelay } from './output-clock';
 
 /** Audio and UI share the Web Audio transport clock, not a JavaScript interval. */
-type Sound = Tone.Sampler | Tone.PolySynth<Tone.Synth> | RecordedDrumKit;
+type Sound = Tone.Sampler | Tone.PolySynth<Tone.Synth> | RecordedDrumKit | WarmElectricGuitar;
 export class Player {
   private instruments = new Map<string, Sound>();
   private loadedInstruments = new Map<string, InstrumentId>();
@@ -99,6 +100,7 @@ export class Player {
         if (previous && this.loadedInstruments.get(voice.id) === id) { next.set(voice.id, previous); continue; }
         let sound: Sound;
         if (id === 'drums') sound = new RecordedDrumKit(banks.get('drums')!, this.master);
+        else if (id === 'guitar-electric-warm') sound = new WarmElectricGuitar(banks.get(id)!, this.master);
         else if (isRecordedInstrument(id)) sound = new Tone.Sampler({ urls: banks.get(id)!,
           attack: ['violin', 'viola', 'cello', 'contrabass'].includes(id) ? .025 : .002,
           release: ['violin', 'viola', 'cello', 'contrabass'].includes(id) ? .18 : .16, curve: 'exponential' }).connect(this.master);
@@ -221,7 +223,7 @@ export class Player {
   }
   private applyVolume(voice: string) {
     const instrument = this.instruments.get(voice);
-    const level = { guitar: -8, piano: -8, violin: -10, contrabass: -10, cello: -10, viola: -10, 'bass-electric': -8, drums: -6, marimba: -14, organ: -18, flute: -15 }[this.loadedInstruments.get(voice) ?? this.instrumentId];
+    const level = { guitar: -8, 'guitar-acoustic': -8, 'guitar-electric': -8, 'guitar-electric-warm': -14, piano: -8, violin: -10, contrabass: -10, cello: -10, viola: -10, 'bass-electric': -8, drums: -6, marimba: -14, organ: -18, flute: -15 }[this.loadedInstruments.get(voice) ?? this.instrumentId];
     if (instrument) instrument.volume.value = this.muted.has(voice) ? -Infinity : level + 20 * Math.log10(Math.max(.001, this.volumes.get(voice) ?? 1));
   }
   mute(voice: string, muted: boolean) {

@@ -2,6 +2,19 @@
   "source": "https://github.com/nbrosowsky/tonejs-instruments",
   "revision": "622c2f1c32c8cfce4158ddc3eb26e518ddef37e5",
   "license": "CC-BY-3.0",
+  "warmGuitarSource": {
+    "url": "https://github.com/sfzinstruments/karoryfer.black-and-green-guitars",
+    "revision": "b3b3249d37dc977a1a297bd2dc053e6d9b6b805c",
+    "license": "CC0-1.0",
+    "instrument": "Gretsch Anniversary",
+    "conversion": "Medium velocity, two takes per pitch; mono 44.1 kHz 128 kbps MP3"
+  },
+  "steelGuitarSource": {
+    "url": "https://github.com/facebookincubator/Meta-open-sound",
+    "revision": "514c926efecdb3c7812bf00eedf8e5c8d61dd681",
+    "license": "CC0-1.0",
+    "conversion": "Medium velocity OGG sources converted to mono 44.1 kHz 128 kbps MP3"
+  },
   "violaSource": {
     "url": "https://github.com/sgossner/VSCO-2-CE",
     "revision": "440300901dfe9275fd84e0b7763af1f8443ae62e",
@@ -26,6 +39,23 @@
       "A4": "guitar/A4.mp3",
       "E5": "guitar/E5.mp3",
       "A5": "guitar/A5.mp3"
+    },
+    "guitar-electric": {
+      "C#2": "guitar-electric/Cs2.mp3",
+      "E2": "guitar-electric/E2.mp3",
+      "A2": "guitar-electric/A2.mp3",
+      "C3": "guitar-electric/C3.mp3",
+      "D#3": "guitar-electric/Ds3.mp3",
+      "F#3": "guitar-electric/Fs3.mp3",
+      "A3": "guitar-electric/A3.mp3",
+      "C4": "guitar-electric/C4.mp3",
+      "D#4": "guitar-electric/Ds4.mp3",
+      "F#4": "guitar-electric/Fs4.mp3",
+      "A4": "guitar-electric/A4.mp3",
+      "C5": "guitar-electric/C5.mp3",
+      "F#5": "guitar-electric/Fs5.mp3",
+      "A5": "guitar-electric/A5.mp3",
+      "C6": "guitar-electric/C6.mp3"
     },
     "piano": {
       "C2": "piano/C2.mp3",
@@ -89,6 +119,49 @@
       "G4": "cello/G4.mp3",
       "B4": "cello/B4.mp3",
       "C5": "cello/C5.mp3"
+    },
+    "guitar-electric-warm": {
+      "A2": "guitar-electric-warm/A2-1.mp3",
+      "A2~2": "guitar-electric-warm/A2-2.mp3",
+      "B3": "guitar-electric-warm/B3-1.mp3",
+      "B3~2": "guitar-electric-warm/B3-2.mp3",
+      "B4": "guitar-electric-warm/B4-1.mp3",
+      "B4~2": "guitar-electric-warm/B4-2.mp3",
+      "B5": "guitar-electric-warm/B5-1.mp3",
+      "B5~2": "guitar-electric-warm/B5-2.mp3",
+      "C3": "guitar-electric-warm/C3-1.mp3",
+      "C3~2": "guitar-electric-warm/C3-2.mp3",
+      "C6": "guitar-electric-warm/C6-1.mp3",
+      "C6~2": "guitar-electric-warm/C6-2.mp3",
+      "D3": "guitar-electric-warm/D3-1.mp3",
+      "D3~2": "guitar-electric-warm/D3-2.mp3",
+      "D4": "guitar-electric-warm/D4-1.mp3",
+      "D4~2": "guitar-electric-warm/D4-2.mp3",
+      "E2": "guitar-electric-warm/E2-1.mp3",
+      "E2~2": "guitar-electric-warm/E2-2.mp3",
+      "E3": "guitar-electric-warm/E3-1.mp3",
+      "E3~2": "guitar-electric-warm/E3-2.mp3",
+      "E5": "guitar-electric-warm/E5-1.mp3",
+      "E5~2": "guitar-electric-warm/E5-2.mp3",
+      "G3": "guitar-electric-warm/G3-1.mp3",
+      "G3~2": "guitar-electric-warm/G3-2.mp3",
+      "G4": "guitar-electric-warm/G4-1.mp3",
+      "G4~2": "guitar-electric-warm/G4-2.mp3",
+      "G5": "guitar-electric-warm/G5-1.mp3",
+      "G5~2": "guitar-electric-warm/G5-2.mp3"
+    },
+    "guitar-acoustic": {
+      "E2": "guitar-acoustic/E2.mp3",
+      "A2": "guitar-acoustic/A2.mp3",
+      "D3": "guitar-acoustic/D3.mp3",
+      "G3": "guitar-acoustic/G3.mp3",
+      "B3": "guitar-acoustic/B3.mp3",
+      "E4": "guitar-acoustic/E4.mp3",
+      "A4": "guitar-acoustic/A4.mp3",
+      "C5": "guitar-acoustic/C5.mp3",
+      "E5": "guitar-acoustic/E5.mp3",
+      "A5": "guitar-acoustic/A5.mp3",
+      "C6": "guitar-acoustic/C6.mp3"
     },
     "viola": {
       "C3": "viola/C3.mp3",
@@ -350,6 +423,371 @@
       "bytes": 79037,
       "sha256": "85d67b748ab6dcc52a3413fbe4738722b107665946301d8e99e78ad2feadfd8a",
       "source": "Samples/mid/ltom/mid_ltom_center_vl8.flac"
+    },
+    {
+      "path": "guitar-acoustic/A2.mp3",
+      "bytes": 270880,
+      "sha256": "997125886b114675cb41165c91eabb88033a94d7f7fbc0be316a2bde09fc4cf8",
+      "source": "systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringA_Vel02_A2_01.ogg"
+    },
+    {
+      "path": "guitar-acoustic/A4.mp3",
+      "bytes": 112474,
+      "sha256": "4acebbb556c5ec735590db2cca8a8ace2c7415bc24fdc4b7dfb19013df900971",
+      "source": "systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringHighE_Vel02_A4_01.ogg"
+    },
+    {
+      "path": "guitar-acoustic/A5.mp3",
+      "bytes": 55213,
+      "sha256": "bf41278a264bd3ab8797a62d69ba2ffed134acac3ee8ccf001a25cbee7c8e5b2",
+      "source": "systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringHighE_Vel02_A5_01.ogg"
+    },
+    {
+      "path": "guitar-acoustic/B3.mp3",
+      "bytes": 128774,
+      "sha256": "072d28e7a898cd6990aec80c4f62c2c62a1c0b618d0faebc40e43ef6889bdf59",
+      "source": "systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringB_Vel02_B3_01.ogg"
+    },
+    {
+      "path": "guitar-acoustic/C5.mp3",
+      "bytes": 70260,
+      "sha256": "97af08136deb44932cb75ada82c4609fe18aa4ac5fca23207adba3eaef5d66f1",
+      "source": "systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringHighE_Vel02_C5_01.ogg"
+    },
+    {
+      "path": "guitar-acoustic/C6.mp3",
+      "bytes": 40585,
+      "sha256": "b6538d1f5a6d10f537b84dd6ef040889fcfcb9a9d85234991ad2f6bf0dc5da4f",
+      "source": "systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringHighE_Vel02_C6_01.ogg"
+    },
+    {
+      "path": "guitar-acoustic/D3.mp3",
+      "bytes": 214038,
+      "sha256": "adec93ea43decb086a095a4470d3ddf09107e2cfee02200b5cf55addc472954b",
+      "source": "systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringD_Vel02_D3_01.ogg"
+    },
+    {
+      "path": "guitar-acoustic/E2.mp3",
+      "bytes": 269208,
+      "sha256": "14cd9cc880c7027bf1a5603f0d660539887556c69abc0379405c23c1cd793f7a",
+      "source": "systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringLowE_Vel02_E2_01.ogg"
+    },
+    {
+      "path": "guitar-acoustic/E4.mp3",
+      "bytes": 103278,
+      "sha256": "097288218fa669873f551af3c1e8e371b6293b842f9cf1788560cc067034f244",
+      "source": "systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringHighE_Vel02_E4_01.ogg"
+    },
+    {
+      "path": "guitar-acoustic/E5.mp3",
+      "bytes": 69842,
+      "sha256": "e62a7ac28692e37febf3d1ffdcacab4bc9edababc2a631c7c67dff8979cefda1",
+      "source": "systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringHighE_Vel02_E5_01.ogg"
+    },
+    {
+      "path": "guitar-acoustic/G3.mp3",
+      "bytes": 230756,
+      "sha256": "72109e76b26c6067c88ddf2f1a99387b1b61ce5186b5761242e4ca0a8c1031c7",
+      "source": "systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringG_Vel02_G3_01.ogg"
+    },
+    {
+      "path": "guitar-electric-warm/A2-1.mp3",
+      "bytes": 91994,
+      "sha256": "55af52a5c8d1c9e826cff3bddf374a48411739d693e9636b686e47a461622044",
+      "source": "Samples/green/ord/twang_a3_mf_rr1.wav",
+      "rootMidi": 45,
+      "take": 1
+    },
+    {
+      "path": "guitar-electric-warm/A2-2.mp3",
+      "bytes": 93665,
+      "sha256": "9b5840cf851338e25e59e56a221775296dbf31bfc4b1c05606f773462ffdbb7b",
+      "source": "Samples/green/ord/twang_a3_mf_rr2.wav",
+      "rootMidi": 45,
+      "take": 2
+    },
+    {
+      "path": "guitar-electric-warm/B3-1.mp3",
+      "bytes": 89068,
+      "sha256": "39b9f20bf96e5ff52e3bdced007134ce08d947cfb29b72200edb38ba4187c575",
+      "source": "Samples/green/ord/twang_b4_mf_rr1.wav",
+      "rootMidi": 59,
+      "take": 1
+    },
+    {
+      "path": "guitar-electric-warm/B3-2.mp3",
+      "bytes": 85306,
+      "sha256": "634ab1a76b213fc6c8f7f0cfada46a82b244d9ae82722a274f5604e1d07eca5d",
+      "source": "Samples/green/ord/twang_b4_mf_rr2.wav",
+      "rootMidi": 59,
+      "take": 2
+    },
+    {
+      "path": "guitar-electric-warm/B4-1.mp3",
+      "bytes": 79873,
+      "sha256": "4bf72bc10467758fed2635658e10206e90fa5ce9bf52359947d382371b573660",
+      "source": "Samples/green/ord/twang_b5_mf_rr1.wav",
+      "rootMidi": 71,
+      "take": 1
+    },
+    {
+      "path": "guitar-electric-warm/B4-2.mp3",
+      "bytes": 77783,
+      "sha256": "322dfb30f3dc197f0ded58780c694aebaa7554f21bb6ece23df2473b1f73fe7f",
+      "source": "Samples/green/ord/twang_b5_mf_rr2.wav",
+      "rootMidi": 71,
+      "take": 2
+    },
+    {
+      "path": "guitar-electric-warm/B5-1.mp3",
+      "bytes": 50198,
+      "sha256": "89802ef6177ed3d620c175258a136fdd6d3bfcc0bc5e7eb6d08fc27aa898cec2",
+      "source": "Samples/green/ord/twang_b6_mf_rr1.wav",
+      "rootMidi": 83,
+      "take": 1
+    },
+    {
+      "path": "guitar-electric-warm/B5-2.mp3",
+      "bytes": 47690,
+      "sha256": "126f9d7420d568f4827e97ecb14892f6bbee78b204796c59fbed2c2bfd5cd563",
+      "source": "Samples/green/ord/twang_b6_mf_rr2.wav",
+      "rootMidi": 83,
+      "take": 2
+    },
+    {
+      "path": "guitar-electric-warm/C3-1.mp3",
+      "bytes": 76947,
+      "sha256": "2a27081e1fe945c0eda4a676df67df128d28e29fc7bb93d234ed7448fb0f5309",
+      "source": "Samples/green/ord/twang_c4_mf_rr1.wav",
+      "rootMidi": 48,
+      "take": 1
+    },
+    {
+      "path": "guitar-electric-warm/C3-2.mp3",
+      "bytes": 84052,
+      "sha256": "88237d6354e875ed4a84745fab7c3fb5195329f2db6d3fb16853acfbe568cf2d",
+      "source": "Samples/green/ord/twang_c4_mf_rr2.wav",
+      "rootMidi": 48,
+      "take": 2
+    },
+    {
+      "path": "guitar-electric-warm/C6-1.mp3",
+      "bytes": 44346,
+      "sha256": "2b04a86695ac6be5a8df237aadfe638231533a59e4b9e162f42b20f4fef1e3a5",
+      "source": "Samples/green/ord/twang_c7_mf_rr1.wav",
+      "rootMidi": 84,
+      "take": 1
+    },
+    {
+      "path": "guitar-electric-warm/C6-2.mp3",
+      "bytes": 49362,
+      "sha256": "cab2ecdab0d844415c94826b8b1fc79f3d500b99b6bf366e0ab415a4f41f0ef1",
+      "source": "Samples/green/ord/twang_c7_mf_rr2.wav",
+      "rootMidi": 84,
+      "take": 2
+    },
+    {
+      "path": "guitar-electric-warm/D3-1.mp3",
+      "bytes": 89486,
+      "sha256": "839428610861a339d307ed45046ae548eecc309a39ef1807799f8050a3b9e9d6",
+      "source": "Samples/green/ord/twang_d4_mf_rr1.wav",
+      "rootMidi": 50,
+      "take": 1
+    },
+    {
+      "path": "guitar-electric-warm/D3-2.mp3",
+      "bytes": 99935,
+      "sha256": "8f85484d7c7ea11311a96a4fdc75c0be42ab824dcb5853cce9e3556dbc6ba7c2",
+      "source": "Samples/green/ord/twang_d4_mf_rr2.wav",
+      "rootMidi": 50,
+      "take": 2
+    },
+    {
+      "path": "guitar-electric-warm/D4-1.mp3",
+      "bytes": 79873,
+      "sha256": "9b99a245f93b85ef223ac9a754aea8ab22d2600e01738fbd6896290a74d323f1",
+      "source": "Samples/green/ord/twang_d5_mf_rr1.wav",
+      "rootMidi": 62,
+      "take": 1
+    },
+    {
+      "path": "guitar-electric-warm/D4-2.mp3",
+      "bytes": 74439,
+      "sha256": "909a6cd6d0343bfea52ba5e5543383f8df3e96a507ba2e856f3c2efc02e4054e",
+      "source": "Samples/green/ord/twang_d5_mf_rr2.wav",
+      "rootMidi": 62,
+      "take": 2
+    },
+    {
+      "path": "guitar-electric-warm/E2-1.mp3",
+      "bytes": 78201,
+      "sha256": "a9acdf1c3a96281db8ba61a27bc3400775f49da380b8bbf59b278b852e228981",
+      "source": "Samples/green/ord/twang_e3_mf_rr1.wav",
+      "rootMidi": 40,
+      "take": 1
+    },
+    {
+      "path": "guitar-electric-warm/E2-2.mp3",
+      "bytes": 79037,
+      "sha256": "a438db75249bc4ebd3a8b87c2cb9360e85257da954eeecdf6b5dc8af4c7e2650",
+      "source": "Samples/green/ord/twang_e3_mf_rr2.wav",
+      "rootMidi": 40,
+      "take": 2
+    },
+    {
+      "path": "guitar-electric-warm/E3-1.mp3",
+      "bytes": 95755,
+      "sha256": "58a37f4247d3a88e248343fd285409b2a261d2fda10567113c81bc2fef19fb23",
+      "source": "Samples/green/ord/twang_e4_mf_rr1.wav",
+      "rootMidi": 52,
+      "take": 1
+    },
+    {
+      "path": "guitar-electric-warm/E3-2.mp3",
+      "bytes": 97009,
+      "sha256": "f6791cf3dd703fe72c3790215ca4b059885b73cddf65df91e9a3bd6ad5ecc3be",
+      "source": "Samples/green/ord/twang_e4_mf_rr2.wav",
+      "rootMidi": 52,
+      "take": 2
+    },
+    {
+      "path": "guitar-electric-warm/E5-1.mp3",
+      "bytes": 64826,
+      "sha256": "5d726dd9817ebc18d43ff4b1cc56f07d586379362f6ebb24f888fe2ba95d6ecf",
+      "source": "Samples/green/ord/twang_e6_mf_rr1.wav",
+      "rootMidi": 76,
+      "take": 1
+    },
+    {
+      "path": "guitar-electric-warm/E5-2.mp3",
+      "bytes": 65244,
+      "sha256": "48e6f5f29f9a7fc5bb71137d035ddd128e94c08ab0b453753eb256189eb7f067",
+      "source": "Samples/green/ord/twang_e6_mf_rr2.wav",
+      "rootMidi": 76,
+      "take": 2
+    },
+    {
+      "path": "guitar-electric-warm/G3-1.mp3",
+      "bytes": 92830,
+      "sha256": "d4e76320d487f377fe104b52d5077cd82a29cb7bee7820c395d1fc06d3504602",
+      "source": "Samples/green/ord/twang_g4_mf_rr1.wav",
+      "rootMidi": 55,
+      "take": 1
+    },
+    {
+      "path": "guitar-electric-warm/G3-2.mp3",
+      "bytes": 85306,
+      "sha256": "c03e0001eb872746da79abdaf25a5af555dae0b1b78a9a3a44734d9b7b68c304",
+      "source": "Samples/green/ord/twang_g4_mf_rr2.wav",
+      "rootMidi": 55,
+      "take": 2
+    },
+    {
+      "path": "guitar-electric-warm/G4-1.mp3",
+      "bytes": 76947,
+      "sha256": "29a06c044f358b6c998d939dabaabe6ea74ae5132c3b19633069e243442aa0da",
+      "source": "Samples/green/ord/twang_g5_mf_rr1.wav",
+      "rootMidi": 67,
+      "take": 1
+    },
+    {
+      "path": "guitar-electric-warm/G4-2.mp3",
+      "bytes": 74857,
+      "sha256": "b383d7df4ed0523ec9c505598bf1b2ed7624e2b1067586148ca4387fb278aa1c",
+      "source": "Samples/green/ord/twang_g5_mf_rr2.wav",
+      "rootMidi": 67,
+      "take": 2
+    },
+    {
+      "path": "guitar-electric-warm/G5-1.mp3",
+      "bytes": 42256,
+      "sha256": "e940125958a8e9ef3e1908c2d689fdfcf721b5d77ef604908e7123351b762b68",
+      "source": "Samples/green/ord/twang_g6_mf_rr1.wav",
+      "rootMidi": 79,
+      "take": 1
+    },
+    {
+      "path": "guitar-electric-warm/G5-2.mp3",
+      "bytes": 48526,
+      "sha256": "edc5a43e8567a61ee4aa9dc00cc91b52334f94dc6d4050e342983b3bc6bce0b0",
+      "source": "Samples/green/ord/twang_g6_mf_rr2.wav",
+      "rootMidi": 79,
+      "take": 2
+    },
+    {
+      "path": "guitar-electric/A2.mp3",
+      "bytes": 102696,
+      "sha256": "cef8d3fe2cb17c36e4e9a96a002613aac15fe6224ef3d09e91ba23cc3555b910"
+    },
+    {
+      "path": "guitar-electric/A3.mp3",
+      "bytes": 102696,
+      "sha256": "b840f271794efc3efcce886d71d1ee57cf6d524b6da1be15b1429f6bc8fe2f45"
+    },
+    {
+      "path": "guitar-electric/A4.mp3",
+      "bytes": 102696,
+      "sha256": "a817ca1ebdbdc32d0011044c41d906438cc1b0358a0adb6373f2f26d140e5cb2"
+    },
+    {
+      "path": "guitar-electric/A5.mp3",
+      "bytes": 102696,
+      "sha256": "19756be9ea1b21ced2d519886a4d812665855b4f0a56509535ecc3bedebeb2c8"
+    },
+    {
+      "path": "guitar-electric/C3.mp3",
+      "bytes": 102696,
+      "sha256": "4859bcaf12f9bf953bdcdbfbbbac18c86516b3f0566b8ea0a2b195ba7beb09a9"
+    },
+    {
+      "path": "guitar-electric/C4.mp3",
+      "bytes": 102696,
+      "sha256": "b2252b95bbea34faba9d7800c1ab1c819d548d18d0cbada7882395fdc34e2617"
+    },
+    {
+      "path": "guitar-electric/C5.mp3",
+      "bytes": 102696,
+      "sha256": "6b0671195f6d82b2fdf8afab8d1883554d2c0fb7d99cc935adc609c2816397f3"
+    },
+    {
+      "path": "guitar-electric/C6.mp3",
+      "bytes": 102696,
+      "sha256": "0d170c00a32045de1a7e71ea6c14cfb78cb16cebe7706066b0cf5c4f45797415"
+    },
+    {
+      "path": "guitar-electric/Cs2.mp3",
+      "bytes": 102696,
+      "sha256": "2c1117ca8e5ac7d2b10df5363978326d86cd79ec70f99b652fdbcc48fcf65d4c"
+    },
+    {
+      "path": "guitar-electric/Ds3.mp3",
+      "bytes": 102696,
+      "sha256": "0b6e69576b898eb61460a4b2b32ba4bcd4943a95035ba5794c19abdffc0208a0"
+    },
+    {
+      "path": "guitar-electric/Ds4.mp3",
+      "bytes": 102696,
+      "sha256": "0d9d732faa3ec958c9e537a8bcc4421077150362617266636407ee7a93ca11eb"
+    },
+    {
+      "path": "guitar-electric/E2.mp3",
+      "bytes": 102696,
+      "sha256": "7dd2be5de9d91dcd7f525ef8e1bfc8d77ffc27ac98faeb61e5eea0357ce42b75"
+    },
+    {
+      "path": "guitar-electric/Fs3.mp3",
+      "bytes": 102696,
+      "sha256": "c8ac921a460d64d162a79e0c7174ddabec7b7d501ddcf875efe81c84ae160b8e"
+    },
+    {
+      "path": "guitar-electric/Fs4.mp3",
+      "bytes": 102696,
+      "sha256": "ff8045e8c863e3cad7a6094f32b672893ddc98a00de88460ef114d99f3e7c016"
+    },
+    {
+      "path": "guitar-electric/Fs5.mp3",
+      "bytes": 102696,
+      "sha256": "ded100a22902ef51c6ef634dfcefdedd278b96322f5d7b31dd8d2f400b78d0ba"
     },
     {
       "path": "guitar/A2.mp3",

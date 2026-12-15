@@ -138,6 +138,11 @@ def prepare(identity, folder):
   \new Voice = "guitarInner" \middleVoice
 >> \layout { } \midi { } }'''
     elif identity == 'adelita':
+        # User-confirmed melody correction (bars 1 and 5): B, not C.
+        # Keep the downloaded edition unchanged; publish this in the adaptation.
+        assert prefix.count('<c-1>2 |') == 1
+        assert prefix.count('<c>2 | % bar 5') == 1
+        prefix = prefix.replace('<c-1>2 |', '<b-1>2 |').replace('<c>2 | % bar 5', '<b>2 | % bar 5')
         # Old forced breaks in several simultaneous voices can strand the
         # appoggiatura on a system of its own in current LilyPond.
         prefix = prefix.replace('\\pageBreak', '').replace('\\break', '')
@@ -232,6 +237,7 @@ def main(identities=None):
                     voice['instrument'] = {'Viola': 'viola', 'Continuo': 'cello'}.get(voice['id'], 'violin')
             license_name, license_url, copyright_notice = LICENSES.get(identity, ('Public Domain', 'https://www.mutopiaproject.org/legal.html', 'Public-domain edition'))
             changes = 'LilyPond syntax updated; named practice voices, sounding pitches and playback order prepared for Sotto.'
+            if identity == 'adelita': changes += ' Melody half notes in bars 1 and 5 corrected from C to B.'
             bundle['subtitle'] = instruments + ' · Mutopia · ' + license_name
             if identity == 'double-concerto':
                 bundle['description'] = 'First movement · six independent string parts with recorded violin, viola and cello.'

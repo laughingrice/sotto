@@ -1,6 +1,6 @@
-export type RecordedInstrument = 'guitar' | 'piano' | 'violin' | 'contrabass' | 'cello' | 'viola' | 'bass-electric' | 'drums';
+export type RecordedInstrument = 'guitar' | 'guitar-acoustic' | 'guitar-electric' | 'guitar-electric-warm' | 'piano' | 'violin' | 'contrabass' | 'cello' | 'viola' | 'bass-electric' | 'drums';
 export function isRecordedInstrument(value: string): value is RecordedInstrument {
-  return value === 'guitar' || value === 'piano' || value === 'violin' || value === 'contrabass' || value === 'cello' || value === 'viola' || value === 'bass-electric' || value === 'drums';
+  return value === 'guitar' || value === 'guitar-acoustic' || value === 'guitar-electric' || value === 'guitar-electric-warm' || value === 'piano' || value === 'violin' || value === 'contrabass' || value === 'cello' || value === 'viola' || value === 'bass-electric' || value === 'drums';
 }
 
 type Manifest = { banks: Record<RecordedInstrument, Record<string, string>> };

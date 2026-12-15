@@ -107,13 +107,13 @@
       "composer": "Francisco Tárrega",
       "instruments": "Guitar",
       "file": "adelita.sotto",
-      "bytes": 17016,
+      "bytes": 17126,
       "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=808",
       "license": "CC BY-SA 2.5",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
       "credit": "Stewart Holmes",
       "sourceFile": "adelita-source.zip",
-      "description": "Solo guitar · section repeats and D.C. al Fine playback (A A B B A). LilyPond syntax updated; named practice voices, sounding pitches and playback order prepared for Sotto."
+      "description": "Solo guitar · section repeats and D.C. al Fine playback (A A B B A). LilyPond syntax updated; named practice voices, sounding pitches and playback order prepared for Sotto. Melody half notes in bars 1 and 5 corrected from C to B."
     },
     {
       "id": "claro-de-luna",

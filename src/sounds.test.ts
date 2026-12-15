@@ -39,11 +39,30 @@ describe('metronome pulse and accents', () => {
 });
 describe('available timbres', () => {
   it('offers recorded strings and rejects arbitrary preferences', () => {
-    expect(INSTRUMENTS).toHaveLength(11);
+    expect(INSTRUMENTS).toHaveLength(14);
     for (const instrument of INSTRUMENTS) expect(isInstrument(instrument.id)).toBe(true);
     expect(isInstrument('unknown-font')).toBe(false);
     expect(isInstrument(null)).toBe(false);
   });
+});
+
+it('keeps instrument families and their variations alphabetical in every shared selector', () => {
+  const names = INSTRUMENTS.map(instrument => instrument.name);
+  expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, 'en')));
+  expect(INSTRUMENTS.filter(instrument => instrument.name.startsWith('Guitar ·')).map(instrument => instrument.id))
+    .toEqual(['guitar-acoustic', 'guitar-electric', 'guitar-electric-warm', 'guitar']);
+});
+
+it('distinguishes steel, electric and nylon guitar metadata while retaining the old guitar preference', () => {
+  for (const name of ['Acoustic guitar (steel)', 'Steel-string guitar', 'Metal strings guitar'])
+    expect(inferInstrument({ id: 'track1', name })).toBe('guitar-acoustic');
+  for (const name of ['Electric guitar', 'Overdriven guitar', 'Crunch guitar'])
+    expect(inferInstrument({ id: 'track1', name })).toBe('guitar-electric-warm');
+  for (const name of ['Electric guitar (clean)', 'Electric guitar (jazz)'])
+    expect(inferInstrument({ id: 'track1', name })).toBe('guitar-electric');
+  for (const name of ['Guitar', 'Classical guitar', 'Acoustic guitar (nylon)'])
+    expect(inferInstrument({ id: 'track1', name })).toBe('guitar');
+  expect(voiceInstrument({ id: 'guitar', name: 'Guitar' }, 'guitar', { guitar: 'guitar-electric' })).toBe('guitar-electric');
 });
 
 it('automatically assigns all New Guardians parts and the violin duets', () => {

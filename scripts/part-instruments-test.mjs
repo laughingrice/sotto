@@ -35,8 +35,8 @@ try {
   await page.getByRole('heading', { name: 'Julia Florida', exact: true }).waitFor();
   await page.locator('[data-score-input]').setInputFiles({ name: 'bass-drums.sotto.json', mimeType: 'application/json', buffer: Buffer.from(text) });
   await page.getByRole('heading', { name: score.title, exact: true }).waitFor(); await ready();
-  assert.ok((await select('Bass instrument').locator('option:checked').innerText()).includes('Electric bass'));
-  assert.ok((await select('Drums instrument').locator('option:checked').innerText()).includes('Acoustic drums'));
+  assert.ok((await select('Bass instrument').locator('option:checked').innerText()).includes('Bass · electric'));
+  assert.ok((await select('Drums instrument').locator('option:checked').innerText()).includes('Drums · acoustic'));
   await page.getByRole('slider', { name: 'Tempo', exact: true }).fill('120');
   await page.getByRole('switch', { name: 'Practice loop', exact: true }).click();
   await button('Play score').click(); await button('Pause playback').waitFor(); await page.waitForTimeout(1000);

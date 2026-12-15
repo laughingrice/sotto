@@ -17,12 +17,12 @@ The upstream library credits these original sources:
 - Piano, violin and bowed upright bass: **VSCO / Versilian Studios Community Edition**:
   http://vis.versilstudios.net/vsco-community.html
 
-Electric bass recordings are credited upstream to **Karoryfer Samples**.
+Electric guitar and electric bass recordings are credited upstream to **Karoryfer Samples**.
 
 Cello recordings are credited upstream to **flcellogrl**, “Real Cello Notes,”
 Freesound pack 12408: https://freesound.org/people/flcellogrl/packs/12408/.
 
-Sotto selected 62 melodic recordings and renamed their containing directories. The MP3
+Sotto selected 77 melodic recordings and renamed their containing directories. The MP3
 files are otherwise unchanged. During playback, Sotto adjusts gain, applies
 attack/release envelopes, and repitches the nearest recording when necessary.
 The selection, sizes, and SHA-256 hashes are listed in [manifest.json](manifest.json).
@@ -73,3 +73,41 @@ Playback uses the same gain balancing and envelopes as the other strings.
 `ffmpeg` is needed to rebuild this subset; source paths and hashes are in the
 manifest. The upright bass bank uses bowed recordings; electric bass remains a
 separate sound. No additional instrument transposition is applied by the player.
+
+## Steel-string acoustic guitar
+
+Sotto includes 11 medium-velocity recordings from **Meta Steel Guitar**, part of
+[Meta Open Sound](https://github.com/facebookincubator/Meta-open-sound), under
+**CC0 1.0 Universal**. This is explicitly a steel-string acoustic instrument.
+
+- Pinned revision: `514c926efecdb3c7812bf00eedf8e5c8d61dd681`
+- Source description: https://github.com/facebookincubator/Meta-open-sound/tree/main/systems/instruments/meta-steel-guitar
+- License: [STEEL-GUITAR-LICENSE.txt](STEEL-GUITAR-LICENSE.txt)
+
+Selected OGG originals were converted to mono 44.1 kHz, 128 kbps MP3 for broad
+browser/iPad compatibility. One velocity layer and one recording per selected
+pitch are included. Runtime repitching covers intermediate/out-of-range notes;
+this subset does not select recordings by the score's physical string number.
+Original paths and output hashes are in the manifest. The separately bundled
+electric guitar uses the existing tonejs-instruments/Karoryfer source and CC BY
+3.0 attribution above. Existing nylon guitar remains available with its stable
+`guitar` preference ID.
+
+## Warm-crunch electric guitar
+
+Sotto includes 28 recordings from **Black and Green Guitars**, by **Karoryfer
+Samples**, recorded by **Brian Wood**, under **CC0 1.0 Universal**. The green
+instrument is a **Gretsch Anniversary**. This is not a Fender/Gibson emulation.
+
+- Source: https://github.com/sfzinstruments/karoryfer.black-and-green-guitars
+- Pinned revision: `b3b3249d37dc977a1a297bd2dc053e6d9b6b805c`
+- License: [WARM-GUITAR-LICENSE.txt](WARM-GUITAR-LICENSE.txt)
+- Original pitch mapping: [WARM-GUITAR-MAPPING.sfz](WARM-GUITAR-MAPPING.sfz)
+
+Selected medium-velocity WAV originals were converted to mono 44.1 kHz,
+128 kbps MP3. Fourteen pitches have two alternating takes each. The upstream
+SFZ MIDI key centers determine pitch; its sample filenames use an octave
+convention one higher than scientific pitch notation. Source paths, take
+numbers, MIDI roots and output hashes are in the manifest. Sotto applies
+runtime gain balancing, gentle saturation and cabinet-like filtering. The
+separate clean electric bank retains the CC BY 3.0 attribution above.

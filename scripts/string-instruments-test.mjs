@@ -8,7 +8,7 @@ const arg = name => { const i = process.argv.indexOf(name); return i < 0 ? undef
 const path = arg('--score') || 'public/scores/samples/double-concerto.sotto';
 const bytes = await readFile(path), score = JSON.parse(bytes[0] === 31 ? gunzipSync(bytes).toString() : bytes.toString());
 const expected = score.voices.map(voice => ({ voice, instrument: /viola/i.test(voice.name) ? 'viola' : /cello|continuo/i.test(voice.name) ? 'cello' : /bass/i.test(voice.name) ? 'contrabass' : 'violin' }));
-const labels = { violin: 'Violin', viola: 'Viola', cello: 'Cello', contrabass: 'Upright bass' };
+const labels = { violin: 'Violin', viola: 'Viola', cello: 'Cello', contrabass: 'Bass · upright' };
 const browser = await chromium.launch({ headless: true, ...(arg('--chrome') ? { executablePath: arg('--chrome') } : {}) });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 page.setDefaultTimeout(20000);
