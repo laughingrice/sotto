@@ -30,6 +30,8 @@ export class Player {
   private performance?: Performance;
   private score?: Score;
   private master?: Tone.Gain;
+  private deadBuffer?: AudioBuffer;
+  private deadSources = new Set<AudioBufferSourceNode>();
   private initialized = false;
   private recordings = new RecordingLibrary();
   private rebuildVersion = 0;
@@ -64,6 +66,15 @@ export class Player {
     this.master = new Tone.Gain(.75).toDestination();
     this.clickGain = new Tone.Gain(this.clickVolume).connect(this.master);
     const context = Tone.getContext().rawContext;
+    // Muted string attacks have timing and a string, but no target pitch.
+    this.deadBuffer = context.createBuffer(1, Math.ceil(context.sampleRate * .045), context.sampleRate);
+    const deadSamples = this.deadBuffer.getChannelData(0);
+    let noise = 0;
+    for (let i = 0; i < deadSamples.length; i++) {
+      noise = .65 * noise + .35 * (Math.random() * 2 - 1);
+      const seconds = i / context.sampleRate;
+      deadSamples[i] = noise * Math.exp(-seconds * 105) * Math.min(1, seconds / .0008);
+    }
     const createClick = (frequency: number, strength: number) => {
       const buffer = context.createBuffer(1, Math.ceil(context.sampleRate * .035), context.sampleRate);
       const samples = buffer.getChannelData(0);
@@ -147,6 +158,7 @@ export class Player {
     for (const note of this.performance.sounds) {
       transport.schedule(time => {
         if (!this.muted.has(note.voice)) {
+          if (note.dead) { this.playDead(note.voice, time); return; }
           this.instruments.get(note.voice)?.triggerAttackRelease(
             Tone.Frequency(this.noteMidi(note), 'midi').toNote(),
             Math.max(.025, ((this.loopBounds.enabled ? Math.min(note.end, this.loopBounds.end) : note.end) - note.start) * 60 / transport.bpm.value), time, .72);
@@ -182,14 +194,27 @@ export class Player {
     const beat = this.beat;
     // Resume sustained notes when starting inside a beat or after pausing.
     for (const note of this.performance.sounds) {
-      if (this.loadedInstruments.get(note.voice) !== 'drums' && !note.percussion && note.start < beat - .001 && note.end > beat && !this.muted.has(note.voice)) {
+      if (this.loadedInstruments.get(note.voice) !== 'drums' && !note.percussion && !note.dead && note.start < beat - .001 && note.end > beat && !this.muted.has(note.voice)) {
         this.instruments.get(note.voice)?.triggerAttackRelease(Tone.Frequency(this.noteMidi(note), 'midi').toNote(), (note.end - beat) * 60 / Tone.getTransport().bpm.value, now, .65);
       }
     }
     Tone.getTransport().start(now);
   }
 
-  private release() { this.instruments.forEach(instrument => instrument.releaseAll()); }
+  private playDead(voice: string, time: number) {
+    if (!this.deadBuffer || !this.master) return;
+    const context = Tone.getContext().rawContext, source = context.createBufferSource(), gain = context.createGain();
+    source.buffer = this.deadBuffer;
+    gain.gain.value = .6 * (this.volumes.get(voice) ?? 1);
+    source.connect(gain); Tone.connect(gain, this.master);
+    this.deadSources.add(source);
+    source.onended = () => { source.disconnect(); gain.disconnect(); this.deadSources.delete(source); };
+    source.start(time);
+  }
+  private release() {
+    this.instruments.forEach(instrument => instrument.releaseAll());
+    this.deadSources.forEach(source => source.stop(Tone.immediate())); this.deadSources.clear();
+  }
   pause(standalone = true) {
     this.captureEnd = this.countingIn ? Tone.immediate() : Tone.now();
     if (this.countingIn) {
@@ -245,7 +270,7 @@ export class Player {
     if (this.playing && this.performance) {
       const beat = this.beat;
       for (const note of this.performance.sounds) {
-        if (changed.includes(note.voice) && this.loadedInstruments.get(note.voice) !== 'drums' && !note.percussion && note.start < beat && note.end > beat && !this.muted.has(note.voice)) {
+        if (changed.includes(note.voice) && this.loadedInstruments.get(note.voice) !== 'drums' && !note.percussion && !note.dead && note.start < beat && note.end > beat && !this.muted.has(note.voice)) {
           this.instruments.get(note.voice)?.triggerAttackRelease(Tone.Frequency(this.noteMidi(note), 'midi').toNote(), (note.end - beat) * 60 / Tone.getTransport().bpm.value, Tone.now(), .65);
         }
       }

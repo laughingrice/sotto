@@ -170,6 +170,8 @@ def compile_with_tabs(source, title, composer, output, *, parts, views=None, tun
                     raise ValueError(f'Voice ID {voice!r} is shared by different parts; give each Voice a globally unique name')
                 voice_parts[voice] = part
                 tab, fret_text = raw.pop('tab'), raw.pop('fretText')
+                if not raw.get('dead'):
+                    raw.pop('dead', None)
                 sounding_octaves = raw.pop('soundingOctaves', 0)
                 if isinstance(sounding_octaves, bool) or not isinstance(sounding_octaves, int) or not -2 <= sounding_octaves <= 2:
                     raise ValueError('Sounding octave correction must be an integer from -2 to 2')

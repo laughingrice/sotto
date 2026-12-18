@@ -23,8 +23,8 @@ export function targetPitch(notes: PerformanceNote[], voice: VoiceSelection, bea
   const left = beat - windowBeats / 2, right = beat + windowBeats / 2;
   const sounding = notes.filter(note => includesVoice(voice, note.voice) && !note.grace && note.start < right && note.end > left);
   if (!sounding.length) return { kind: 'rest' };
-  const active = sounding.filter(note => !note.percussion);
-  if (!active.length || (!multipleVoices(voice) && sounding.some(note => note.percussion))) return { kind: 'percussion' };
+  const active = sounding.filter(note => !note.percussion && !note.dead);
+  if (!active.length || (!multipleVoices(voice) && sounding.some(note => note.percussion || note.dead))) return { kind: 'percussion' };
   if (multipleVoices(voice)) {
     if (active.some(note => note.start > left + 1e-6 || note.end < right - 1e-6)) return { kind: 'transition' };
     // Detect the played pitch independently, then test membership of this

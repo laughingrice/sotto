@@ -42,6 +42,8 @@ When the printed harmonic is written an octave below its sound (for example, a l
 
 Octave artificial harmonics can additionally specify `\tweak details.sotto-base-fret #10` with `\tweak details.sotto-touch-fret #22`. Tabs shows `10<22>`: stop at 10 and touch at 22. The exporter checks the octave relationship and sounding pitch. Natural harmonics continue to show just the bracketed touch fret. Tagged fingering events (`sotto-guide-up` / `sotto-guide-down`) retain short approach-slide strokes as `/fret` or `\fret` in tabs; they add no sounding notes and do not assert a starting pitch.
 
+For tablature exports, native `\deadNote` string attacks retain their X heads in Notes, Tabs and Both. Sotto plays a short unpitched noise tap, includes the attack in rhythm feedback, and skips pitch grading for it. A dead note's internal pitch/fret is only an engraving/string anchor, not a pitch to play. Standalone LilyPond MIDI may still realize these cross heads as short pitched notes; Sotto uses the explicit `dead` metadata instead.
+
 The local `pdf-to-lilypond` skill has a guitar/bass tablature reference covering source evidence, string/fret verification, tuning/capo, canonical Staff/Voice structure, exact export commands and multi-view review. The exporter uses only Python's standard library and LilyPond 2.26. Violin fingering and continuous slide playback remain deferred. Complex bends and artificial harmonics still require separate review.
 
 The optional `renderings` field extends version-1 bundles; `pages` remains the notation fallback for older players. Exported StaffSymbol/system and BarLine anchors support four/six tab lines, paired staves and silent measures. The player retains its existing one-song resume cache.

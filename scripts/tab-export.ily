@@ -87,6 +87,10 @@
                               (assoc-ref (ly:grob-property grob 'details) 'sotto-base-fret)))
                     (guide (sotto-guide-direction event))
                     (drum (symbol? (ly:event-property event 'drum-type)))
+                    ;; Note-event tweaks are applied after acknowledgers run.
+                    ;; Native \deadNote uses the cross-style callback there.
+                    (dead (and (not drum) (or (eq? (ly:grob-property grob 'style) 'cross)
+                      (memq (assoc-ref (ly:event-property event 'tweaks) 'style) (list 'cross cross-style))) #t))
                     (moment (ly:context-current-moment context))
                     (string (if tab
                       (inexact->exact (round (/ (- (+ 1 (length (ly:context-property context 'stringTunings))) (ly:grob-property grob 'staff-position)) 2)))
@@ -113,18 +117,18 @@
                  (if tab (+ 60 (ly:pitch-semitones (ly:event-property event 'pitch))) (practice-midi-pitch context event))
                  (practice-beats (ly:duration->moment (ly:event-property event 'duration)))
                  string tab drum (if tab (markup->string (ly:grob-property grob 'text)) "")
-                 (if (number? touch) touch #f) sounding-octaves (if (number? base) base #f) guide (sotto-note-tie? event)) pending)))))
+                 (if (number? touch) touch #f) sounding-octaves (if (number? base) base #f) guide dead (sotto-note-tie? event)) pending)))))
          ((stop-translation-timestep engraver)
            (for-each (lambda (row)
-             (let ((keys '(id voice part beat grace midi duration string tab percussion fretText touchFret soundingOctaves baseFret slideIn)))
+             (let ((keys '(id voice part beat grace midi duration string tab percussion fretText touchFret soundingOctaves baseFret slideIn dead)))
                (display "{" sotto-visual-port)
                (for-each (lambda (key value)
                  (if (not (eq? key 'id)) (display "," sotto-visual-port))
                  (practice-json-string (symbol->string key) sotto-visual-port) (display ":" sotto-visual-port)
                  (cond ((string? value) (practice-json-string value sotto-visual-port))
                        ((boolean? value) (display (if value "true" "false") sotto-visual-port))
-                       (else (display (if (and (number? value) (not (integer? value))) (exact->inexact value) value) sotto-visual-port)))) keys (take row 15))
-               (format sotto-visual-port ",\"tie\":~a}\n" (if (or tied (list-ref row 15)) "true" "false")))) (reverse pending))
+                       (else (display (if (and (number? value) (not (integer? value))) (exact->inexact value) value) sotto-visual-port)))) keys (take row 16))
+               (format sotto-visual-port ",\"tie\":~a}\n" (if (or tied (list-ref row 16)) "true" "false")))) (reverse pending))
            (force-output sotto-visual-port) (set! pending '()) (set! tied #f))))))
 
 #(define (sotto-children music)

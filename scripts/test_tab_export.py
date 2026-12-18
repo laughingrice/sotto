@@ -11,6 +11,15 @@ from tab_export import assignments, tab_settings
 
 
 class TabExportTests(unittest.TestCase):
+    def test_dead_string_attacks_keep_identity_and_unpitched_status_in_all_views(self):
+        score = self.export(self.guitar(r'\time 4/4 \deadNote e,4\6 e,4\6 \deadNote a,4\5 a,4\5 |'))
+        self.assertEqual([n.get('dead', False) for n in score['notes']], [True, False, True, False])
+        self.assertEqual([(n['string'], n['fret']) for n in score['notes']], [(6, 0), (6, 0), (5, 0), (5, 0)])
+        for view, rendering in score['renderings'].items():
+            svg = ''.join(rendering['pages'])
+            for note in score['notes']:
+                self.assertEqual(svg.count(f'data-event-id="{note["id"]}"'), 2 if view == 'both' else 1)
+
     def export(self, text, parts=None, **kwargs):
         with tempfile.TemporaryDirectory(prefix='sotto-tab-test-') as temp:
             source = Path(temp) / 'piece.ly'

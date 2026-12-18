@@ -1,5 +1,5 @@
 export type Voice = { id: string; name: string; color: string; instrument?: string; midiInstrument?: string; percussion?: boolean };
-export type ScoreNote = { id: string; voice: string; beat: number; grace: number; midi: number; duration: number; bar: number; tie: boolean; measure?: number; percussion?: boolean; string?: number; fret?: number; touchFret?: number; baseFret?: number; harmonicKind?: 'artificial'; slideIn?: -1 | 1 };
+export type ScoreNote = { id: string; voice: string; beat: number; grace: number; midi: number; duration: number; bar: number; tie: boolean; measure?: number; percussion?: boolean; dead?: boolean; string?: number; fret?: number; touchFret?: number; baseFret?: number; harmonicKind?: 'artificial'; slideIn?: -1 | 1 };
 export type NotationView = 'notation' | 'tabs' | 'both';
 export type ScoreBar = { index: number; label: string; start?: number; duration?: number; meter?: [number, number] };
 export type Score = {
@@ -106,6 +106,7 @@ export function validateScore(value: unknown): asserts value is Score {
         (bar.meter !== undefined && (!Array.isArray(bar.meter) || bar.meter.length !== 2 || bar.meter.some(n => !Number.isInteger(n) || n <= 0)))) ||
       score.notes.some(n => !Number.isFinite(n.beat) || !Number.isFinite(n.grace) || !Number.isFinite(n.duration) || n.duration <= 0 || !Number.isFinite(n.midi) || n.midi < 0 || n.midi > 127 || typeof n.id !== 'string' || !score.voices.some(v => v.id === n.voice) ||
         (n.percussion !== undefined && typeof n.percussion !== 'boolean') ||
+        (n.dead !== undefined && typeof n.dead !== 'boolean') ||
         (n.measure !== undefined && (!Number.isInteger(n.measure) || n.measure < 0 || n.measure >= score.bars.length || n.beat < barTiming(score, n.measure).start - 1e-5 || n.beat >= barTiming(score, n.measure).start + barTiming(score, n.measure).duration - 1e-5))) ||
       score.sequence.some(index => !Number.isInteger(index) || index < 0 || index >= score.bars.length) ||
       score.pages.some(page => typeof page !== 'string' || !page.includes('<svg'))) {

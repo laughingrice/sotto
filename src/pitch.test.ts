@@ -74,6 +74,8 @@ describe('single-note pitch estimates', () => {
     expect(targetPitch([note(0, .05)], 'solo', .025, .09)).toEqual({ kind: 'transition' });
     expect(targetPitch([note(0, 1)], 'all', .5, .2)).toMatchObject({ kind: 'notes', midis: [60] });
     expect(targetPitch([note(0, 1, 35, { percussion: true })], 'solo', .5, .2)).toEqual({ kind: 'percussion' });
+    expect(targetPitch([note(0, 1, 28, { dead: true })], 'solo', .5, .2)).toEqual({ kind: 'percussion' });
+    expect(targetPitch([note(0, 1, 28, { dead: true }), note(0, 1, 60)], 'all', .5, .2)).toMatchObject({ kind: 'notes', midis: [60] });
     expect(targetPitch([note(0, 1)], 'solo', 2, .2)).toEqual({ kind: 'rest' });
   });
   it('scores one heard pitch against all sounding voices without claiming a complete chord', () => {
